@@ -1,0 +1,45 @@
+
+dataset:
+  data_dir: data/boutique/predict
+  train_data_dir: data/boutique/
+  step_num_in: 240
+  step_num_out: 1
+  num_nodes: 10
+  input_size: 5
+  output_size: 2
+  target_feature_indices: [3, 1]
+  batch_size: 64
+
+AdapGLA:
+  num_block: 2
+  kernel_size: 5
+  num_cheb_filter: 128
+  num_time_filter: 128
+  # conv_type: sage   # 如果代码需要这个字段，就写 sage，否则可删
+  # K: 1              # 可以删掉
+  init_feature_num: 5  # 确保这一行存在
+  adj_mx_path: data/boutique/adj_mx_static.npy
+  
+AdapGLD:
+  graph_num: 1
+  rnn_hidden_size: 128
+  rnn_layer_num: 1
+  use_gc: True
+  batch_first: True
+  use_curriculum_learning: True
+  cl_decay_steps: 2000
+  activation: tanh
+  adj_mx_path: data/boutique/adj_mx_static.npy  # ✅ 静态邻接矩阵
+  init_feature_num: 5
+
+AdapGLT:
+  rnn_hidden_size: 128
+  rnn_layer_num: 1
+  batch_first: True
+  conv_type: sage  # ✅ GraphSAGE
+  with_res: False
+  num_block: 2
+  num_cheb_filter: 128
+  init_feature_num: 5
+  adj_mx_path: data/boutique/adj_mx_static.npy  # ✅ 静态邻接矩阵
+

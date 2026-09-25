@@ -1,0 +1,23 @@
+interval: 30
+history_minutes: 76
+points_per_minute: 2
+target_feature_indices:
+  - 3
+  - 1
+
+auto_split:
+  train_ratio: 0.60
+  valid_ratio: 0.20
+  test_ratio: 0.20
+
+train_ranges:
+  - ['2026-05-20 17:28:46', '2026-05-21 01:07:52']
+
+valid_ranges:
+  - ['2026-05-21 01:08:22', '2026-05-21 03:41:04']
+
+test_ranges:
+  - ['2026-05-21 03:41:34', '2026-05-21 06:14:16']
+
+auto_ranges:
+  - ['2026-05-20 17:28:46', '2026-05-21 06:14:16']

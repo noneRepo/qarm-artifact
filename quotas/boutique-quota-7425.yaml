@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: boutique-cpu-quota
+  namespace: boutique
+spec:
+  hard:
+    # Scarcity regime of paper Table I (approximately 54/56/59 percent of peak demand).
+    requests.cpu: "7425m"

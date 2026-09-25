@@ -1,0 +1,28 @@
+# learning_rate: 0.001#dp的设置
+learning_rate: 0.0001  # 或 0.0001
+
+weight_decay: 0.0001
+optimizer: Adam
+seed: 2021
+scaler: StandardScaler
+early_stop_patience: 10
+
+
+lr_scheduler:
+  name: CosineAnnealingLR
+  T_max: 20  # 30，增加周期
+  eta_min: 0.00005  # 提高最小学习率
+
+# lr_scheduler:
+#   name: CosineAnnealingLR
+#   T_max: 15
+#   eta_min: 0.00001 
+
+#dp代码
+# lr_scheduler:
+#   name: CosineAnnealingLR  # 替换 ReduceLROnPlateau
+#   T_max: 10
+#   eta_min: 0.00001
+
+
+

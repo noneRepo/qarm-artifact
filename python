@@ -1,0 +1,32 @@
+import os
+
+# 定义文件夹路径
+cleaned_dir = "./data/boutique/cleaned"
+test_dir = "./data/boutique/test_cleaned"
+
+def merge_logs(cleaned_dir, test_dir):
+    """
+    合并 `test_cleaned` 文件夹的数据到 `cleaned` 文件夹。
+    """
+    # 遍历 `test_cleaned` 文件夹中的文件
+    for file_name in os.listdir(test_dir):
+        cleaned_file_path = os.path.join(cleaned_dir, file_name)
+        test_file_path = os.path.join(test_dir, file_name)
+
+        # 检查 `cleaned` 文件夹中是否存在同名文件
+        if os.path.exists(cleaned_file_path):
+            print(f"Appending {test_file_path} to {cleaned_file_path}...")
+            # 读取 `test_cleaned` 的数据并追加到 `cleaned` 文件中
+            with open(test_file_path, "r") as test_file, open(cleaned_file_path, "a") as cleaned_file:
+                cleaned_file.write(test_file.read())
+        else:
+            # 如果 `cleaned` 中不存在同名文件，则直接复制过去
+            print(f"Copying {test_file_path} to {cleaned_file_path}...")
+            with open(test_file_path, "r") as test_file, open(cleaned_file_path, "w") as cleaned_file:
+                cleaned_file.write(test_file.read())
+
+    print("Merging complete!")
+
+# 调用函数
+merge_logs(cleaned_dir, test_dir)
+

@@ -1,0 +1,322 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: productpage
+  namespace: bookinfo
+  labels:
+    app: productpage
+spec:
+  type: NodePort
+  ports:
+  - port: 9080
+    name: http
+    nodePort: 30012
+  selector:
+    app: productpage
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  namespace: bookinfo
+  name: productpage
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: productpage
+  name: productpage
+  namespace: bookinfo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: productpage
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: productpage
+    spec:
+      serviceAccountName: productpage
+      containers:
+      - name: productpage
+        # image: docker.io/istio/examples-bookinfo-productpage-v1:1.17.0
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/istio/examples-bookinfo-productpage-v1:1.19.1
+        # image: tongjingwan/productpage:v.tong.1
+        imagePullPolicy: IfNotPresent
+        name: productpage
+        resources: 
+          limits:
+            cpu: "0.6"
+            # cpu: "0.3"
+            # memory: 256Mi
+            memory: 128Mi
+          requests:
+            cpu: "0.5"
+            # cpu: "0.3"
+            # memory: 256Mi
+            memory: 128Mi
+        ports:
+        - containerPort: 9080
+#####################################
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reviews
+  namespace: bookinfo
+  labels:
+    app: reviews
+spec:
+  ports:
+  - port: 9080
+    name: http
+  selector:
+    app: reviews
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: reviews
+  namespace: bookinfo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: reviews
+  name: reviews
+  namespace: bookinfo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reviews
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: reviews
+    spec:
+      serviceAccountName: reviews
+      containers:
+      - name: reviews
+        # image: tongjingwan/reviews:v.go.3
+        # image: docker.io/istio/examples-bookinfo-reviews-v1:1.17.0
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/istio/examples-bookinfo-reviews-v1:1.19.1
+        imagePullPolicy: IfNotPresent
+        resources: 
+          limits:
+            # cpu: "0.03"
+            # memory: 256Mi
+            cpu: "0.1"
+            memory: 128Mi
+          requests:
+            # cpu: "0.03" 
+            # memory: 256Mi  
+            cpu: "0.05"        
+            memory: 128Mi
+        ports:
+        - containerPort: 9080
+##########################################
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ratings
+  namespace: bookinfo
+  labels:
+    app: ratings
+spec:
+  ports:
+  - port: 9080
+    name: http
+  selector:
+    app: ratings
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  namespace: bookinfo
+  name: ratings
+  labels:
+    account: ratings
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: ratings
+  name: ratings
+  namespace: bookinfo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ratings
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: ratings
+    spec:
+      serviceAccountName: ratings
+      containers:
+      - name: ratings
+        # image: tongjingwan/new-ratings:v0.0.4
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/istio/examples-bookinfo-ratings-v1:1.19.1
+        # docker.io/istio/examples-bookinfo-ratings-v1:1.17.0
+        # image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/istio/examples-bookinfo-ratings-v2:1.19.1
+        imagePullPolicy: IfNotPresent
+        # env:
+        # - name: SERVICE_VERSION
+        #   value: "v1"
+        # - name: DB_TYPE
+        #   value: "mongodb"
+        # - name: MONGO_DB_URL
+        #   value: "mongodb://mongodb:27017/test"
+        resources: 
+          limits:
+            # cpu: "0.1"
+            cpu: "0.1"
+            memory: 128Mi
+          requests:
+            # cpu: "0.1"
+            cpu: "0.05"
+            memory: 128Mi
+        ports:
+        - containerPort: 9080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: details
+  namespace: bookinfo
+  labels:
+    app: details
+    service: details
+spec:
+  ports:
+  - port: 9080
+    name: http
+  selector:
+    app: details
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  namespace: bookinfo
+  name: details
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: details
+  name: details
+  namespace: bookinfo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: details
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: details
+    spec:
+      serviceAccountName: details
+      containers:
+      - name: details
+        # image: tongjingwan/details:v1.0.7
+        # image: docker.io/istio/examples-bookinfo-details-v1:1.17.0
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/istio/examples-bookinfo-details-v1:1.19.1
+        imagePullPolicy: IfNotPresent
+        name: details
+        resources: 
+          limits:
+            cpu: "0.1"
+            memory: 128Mi
+          requests:
+            # cpu: "0.1"
+            cpu: "0.05"
+            memory: 128Mi
+        ports:
+        - containerPort: 9080
+###################################################
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: mongodb
+#   namespace: bookinfo
+#   labels:
+#     app: mongodb
+# spec:
+#   ports:
+#   - port: 27017
+#     name: mongodb
+#     #http
+#   selector:
+#     app: mongodb
+
+# ---
+# apiVersion: v1
+# kind: ServiceAccount
+# metadata:
+#   namespace: bookinfo
+#   name: mongodb
+# ---
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   creationTimestamp: null
+#   labels:
+#     app: mongodb
+#   name: mongodb
+#   namespace: bookinfo
+# spec:
+#   replicas: 5
+#   selector:
+#     matchLabels:
+#       app: mongodb
+#   strategy: {}
+#   template:
+#     metadata:
+#       annotations:
+#         sidecar.istio.io/inject: "false"
+#       creationTimestamp: null
+#       labels:
+#         app: mongodb
+#     spec:
+#       serviceAccountName: mongodb
+#       containers:
+#       - name: mongodb
+#         # image: tongjingwan/examples-bookinfo-mongodb:v1.15.0
+#         image: docker.io/library/mongo:4.4
+#         # docker.io/istio/examples-bookinfo-mongodb:1.17.0
+#         # image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/istio/examples-bookinfo-mongodb:1.19.1
+#         # docker pull dockerhub.icu/docker.io/istio/examples-bookinfo-mongodb:1.19.1
+#         imagePullPolicy: IfNotPresent
+#         resources: 
+#           limits:
+#             cpu: "1"
+#             # cpu: "0.5"
+#             memory: 512Mi
+#           requests:
+#             cpu: "1"
+#             # cpu: "0.5"
+#             memory: 512Mi
+#         ports:
+#         - containerPort: 27017
+# ---
